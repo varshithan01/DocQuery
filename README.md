@@ -1,11 +1,11 @@
-![DocQuery features](docs/01-features.png)
+![DocQuery features](01-features.png)
 
 # DocQuery
 
 Ask questions about your PDF, TXT and Markdown files and get answers with citations.
 AI answers come from my [LLM Gateway](https://github.com/varshithan01/LLM-Gateway).
 
-![Contents](docs/05-contents.png)
+![Contents](05-contents.png)
 
 ## Features
 - Hybrid search: vector and BM25 results combined with reciprocal rank fusion
@@ -15,7 +15,7 @@ AI answers come from my [LLM Gateway](https://github.com/varshithan01/LLM-Gatewa
 - Duplicate detection, upload size limit and a simple web page
 
 ## How it works
-![Retrieval journey](docs/02-pipeline.png)
+![Retrieval journey](02-pipeline.png)
 
 ```mermaid
 flowchart LR
@@ -23,11 +23,10 @@ flowchart LR
   Q[Question] --> C --> R[Rerank] --> G[LLM Gateway] --> V[Check citations] --> Z[Answer]
 ```
 
-![Workspace concept](docs/03-workspace.png)
+![Workspace concept](03-workspace.png)
 
 ## Tech stack
-![Tech stack](docs/04-stack.png)
-
+![Tech stack](04-stack.png)
 ## Quick start
 1. Start the [LLM Gateway](https://github.com/varshithan01/LLM-Gateway) on port 8000.
 2. Copy `.env.example` to `.env` and set:
