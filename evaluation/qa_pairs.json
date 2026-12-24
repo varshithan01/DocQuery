@@ -1,0 +1,212 @@
+[
+  {
+    "id": "mars-01",
+    "document": "mars_facts.txt",
+    "question": "Which planet is fourth from the Sun?",
+    "answer": "Mars is the fourth planet from the Sun.",
+    "evidence_terms": ["mars", "fourth", "sun"]
+  },
+  {
+    "id": "mars-02",
+    "document": "mars_facts.txt",
+    "question": "Why does Mars look reddish?",
+    "answer": "Iron minerals on Mars oxidize, or rust, giving its surface a reddish appearance.",
+    "evidence_terms": ["iron", "rust"]
+  },
+  {
+    "id": "mars-03",
+    "document": "mars_facts.txt",
+    "question": "What are the names of Mars's two moons?",
+    "answer": "Mars has two moons, Phobos and Deimos.",
+    "evidence_terms": ["phobos", "deimos"]
+  },
+  {
+    "id": "mars-04",
+    "document": "mars_facts.txt",
+    "question": "How long does one Martian rotation take?",
+    "answer": "Mars rotates once every 24.6 hours.",
+    "evidence_terms": ["24.6", "hours"]
+  },
+  {
+    "id": "mars-05",
+    "document": "mars_facts.txt",
+    "question": "How long is a year on Mars in Earth days?",
+    "answer": "A Mars year is 687 Earth days.",
+    "evidence_terms": ["687", "earth", "days"]
+  },
+  {
+    "id": "mars-06",
+    "document": "mars_facts.txt",
+    "question": "Does Mars currently have rings?",
+    "answer": "Mars has no rings.",
+    "evidence_terms": ["mars", "no", "rings"]
+  },
+  {
+    "id": "mars-07",
+    "document": "mars_facts.txt",
+    "question": "What is the name of Mars's enormous canyon system?",
+    "answer": "The vast Martian canyon system is called Valles Marineris.",
+    "evidence_terms": ["valles", "marineris"]
+  },
+  {
+    "id": "mars-08",
+    "document": "mars_facts.txt",
+    "question": "In what forms is water found on Mars today?",
+    "answer": "NASA describes subsurface polar water ice and seasonal briny water flows on some slopes.",
+    "evidence_terms": ["water", "ice", "polar"]
+  },
+  {
+    "id": "mars-09",
+    "document": "mars_facts.txt",
+    "question": "What is the exact mass of Phobos in kilograms?",
+    "answer": null,
+    "evidence_terms": []
+  },
+  {
+    "id": "mars-10",
+    "document": "mars_facts.txt",
+    "question": "What was the exact surface air pressure on Mars four billion years ago?",
+    "answer": null,
+    "evidence_terms": []
+  },
+  {
+    "id": "earth-01",
+    "document": "earth_facts.txt",
+    "question": "Which planet is third from the Sun?",
+    "answer": "Earth is the third planet from the Sun.",
+    "evidence_terms": ["earth", "third", "sun"]
+  },
+  {
+    "id": "earth-02",
+    "document": "earth_facts.txt",
+    "question": "How long is an Earth day according to NASA's facts page?",
+    "answer": "Earth completes one rotation in about 23.9 hours.",
+    "evidence_terms": ["23.9", "hours"]
+  },
+  {
+    "id": "earth-03",
+    "document": "earth_facts.txt",
+    "question": "How long is one Earth year?",
+    "answer": "Earth takes 365.25 days to orbit the Sun.",
+    "evidence_terms": ["365.25", "days"]
+  },
+  {
+    "id": "earth-04",
+    "document": "earth_facts.txt",
+    "question": "What are the main gases in Earth's atmosphere and their proportions?",
+    "answer": "Earth's atmosphere is about 78% nitrogen and 21% oxygen, with 1% other gases.",
+    "evidence_terms": ["78", "nitrogen", "21", "oxygen"]
+  },
+  {
+    "id": "earth-05",
+    "document": "earth_facts.txt",
+    "question": "Approximately what fraction of Earth's surface is covered by ocean?",
+    "answer": "The global ocean covers about 71% of Earth's surface.",
+    "evidence_terms": ["71", "surface"]
+  },
+  {
+    "id": "earth-06",
+    "document": "earth_facts.txt",
+    "question": "Does Earth have a ring system?",
+    "answer": "Earth has no rings.",
+    "evidence_terms": ["earth", "no", "rings"]
+  },
+  {
+    "id": "earth-07",
+    "document": "earth_facts.txt",
+    "question": "How many natural moons does Earth have?",
+    "answer": "Earth has one Moon.",
+    "evidence_terms": ["earth", "one", "moon"]
+  },
+  {
+    "id": "earth-08",
+    "document": "earth_facts.txt",
+    "question": "What is Earth's axial tilt?",
+    "answer": "Earth's axis is tilted 23.4 degrees relative to its orbital plane.",
+    "evidence_terms": ["23.4", "degrees"]
+  },
+  {
+    "id": "earth-09",
+    "document": "earth_facts.txt",
+    "question": "What is the exact mass of Earth in kilograms?",
+    "answer": null,
+    "evidence_terms": []
+  },
+  {
+    "id": "earth-10",
+    "document": "earth_facts.txt",
+    "question": "What was the name of the first living organism on Earth?",
+    "answer": null,
+    "evidence_terms": []
+  },
+  {
+    "id": "jupiter-01",
+    "document": "jupiter_facts.txt",
+    "question": "Which planet is the largest in our solar system?",
+    "answer": "Jupiter is the largest planet in our solar system.",
+    "evidence_terms": ["jupiter", "largest", "planet"]
+  },
+  {
+    "id": "jupiter-02",
+    "document": "jupiter_facts.txt",
+    "question": "How long is a day on Jupiter?",
+    "answer": "A Jupiter day takes about 9.9 hours.",
+    "evidence_terms": ["9.9", "hours"]
+  },
+  {
+    "id": "jupiter-03",
+    "document": "jupiter_facts.txt",
+    "question": "How long does Jupiter take to orbit the Sun in Earth days?",
+    "answer": "Jupiter takes about 4,333 Earth days to orbit the Sun.",
+    "evidence_terms": ["4333", "earth", "days"]
+  },
+  {
+    "id": "jupiter-04",
+    "document": "jupiter_facts.txt",
+    "question": "What is the Great Red Spot?",
+    "answer": "It is a giant storm on Jupiter that is bigger than Earth.",
+    "evidence_terms": ["great", "red", "spot", "storm"]
+  },
+  {
+    "id": "jupiter-05",
+    "document": "jupiter_facts.txt",
+    "question": "How many Jupiter moons are officially recognized on the cited NASA page?",
+    "answer": "The page says 115 Jupiter moons are officially recognized.",
+    "evidence_terms": ["115", "moons", "recognized"]
+  },
+  {
+    "id": "jupiter-06",
+    "document": "jupiter_facts.txt",
+    "question": "Which is the largest moon in the solar system?",
+    "answer": "Ganymede is the largest moon in the solar system.",
+    "evidence_terms": ["ganymede", "largest", "moon"]
+  },
+  {
+    "id": "jupiter-07",
+    "document": "jupiter_facts.txt",
+    "question": "Which two gases make up most of Jupiter?",
+    "answer": "Jupiter is composed mostly of hydrogen and helium.",
+    "evidence_terms": ["hydrogen", "helium"]
+  },
+  {
+    "id": "jupiter-08",
+    "document": "jupiter_facts.txt",
+    "question": "Does Jupiter have a solid surface?",
+    "answer": "Jupiter does not have a true surface; it is a gas giant.",
+    "evidence_terms": ["jupiter", "true", "surface"]
+  },
+  {
+    "id": "jupiter-09",
+    "document": "jupiter_facts.txt",
+    "question": "What is the measured mass of the Great Red Spot?",
+    "answer": null,
+    "evidence_terms": []
+  },
+  {
+    "id": "jupiter-10",
+    "document": "jupiter_facts.txt",
+    "question": "What is the exact temperature at Jupiter's equator right now?",
+    "answer": null,
+    "evidence_terms": []
+  }
+]

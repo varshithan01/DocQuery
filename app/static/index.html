@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocQuery — ask your documents</title>
+  <style>
+    :root { color-scheme: light; --ink:#17212b; --muted:#64748b; --line:#dce4eb; --accent:#2563eb; --paper:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f3f6fa; color:var(--ink); font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif; }
+    main { width:min(900px, calc(100% - 32px)); margin:48px auto; }
+    header { margin-bottom:28px; }
+    h1 { margin:0; font-size:2rem; letter-spacing:-.04em; }
+    header p,.hint { color:var(--muted); }
+    section { padding:24px; margin:16px 0; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 4px 18px #17212b08; }
+    h2 { margin:0 0 14px; font-size:1.1rem; }
+    form { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    input[type=file] { flex:1; min-width:220px; }
+    input[type=text] { flex:1; min-width:200px; }
+    input,button { font:inherit; }
+    input[type=text] { padding:12px; border:1px solid var(--line); border-radius:8px; }
+    button { padding:11px 17px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; font-weight:650; }
+    button:disabled { opacity:.6; cursor:wait; }
+    #status { min-height:1.5em; margin:12px 0 0; color:var(--muted); }
+    #answer { white-space:pre-wrap; }
+    .citation { color:var(--accent); font-weight:700; cursor:pointer; text-decoration:underline; }
+    .source { margin-top:12px; padding:14px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; }
+    .source summary { cursor:pointer; font-weight:650; }
+    .source p { margin-bottom:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .hint { font-size:.9rem; }
+    @media(max-width:560px) { main { margin:24px auto; } section { padding:18px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>DocQuery</h1>
+    <p>Ask questions grounded in your documents, with inspectable citations.</p>
+  </header>
+  <section>
+    <h2>1. Add a document</h2>
+    <form id="upload-form">
+      <input id="file" name="file" type="file" accept=".pdf,.txt,.md" required>
+      <button type="submit">Upload and index</button>
+    </form>
+    <p id="upload-status" role="status" aria-live="polite"></p>
+    <p class="hint">PDF, TXT, or Markdown · Maximum 20 MB</p>
+  </section>
+  <section>
+    <h2>2. Ask a question</h2>
+    <form id="ask-form">
+      <input id="question" name="question" type="text" minlength="3" maxlength="2000"
+             placeholder="What would you like to know?" required>
+      <button type="submit">Ask</button>
+    </form>
+    <p id="ask-status" role="status" aria-live="polite"></p>
+    <div id="result" hidden>
+      <h2>Answer</h2>
+      <div id="answer"></div>
+      <div id="sources"></div>
+    </div>
+  </section>
+</main>
+<script>
+  const uploadForm = document.querySelector("#upload-form");
+  const askForm = document.querySelector("#ask-form");
+  const uploadStatus = document.querySelector("#upload-status");
+  const askStatus = document.querySelector("#ask-status");
+  const result = document.querySelector("#result");
+
+  async function readResponse(response) {
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.detail || `Request failed (${response.status})`);
+    return body;
+  }
+
+  uploadForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = uploadForm.querySelector("button");
+    button.disabled = true;
+    uploadStatus.textContent = "Uploading and indexing…";
+    try {
+      const body = new FormData();
+      body.append("file", document.querySelector("#file").files[0]);
+      const response = await fetch("/ingest", {method:"POST", body});
+      const data = await readResponse(response);
+      uploadStatus.textContent = data.message;
+    } catch (error) {
+      uploadStatus.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  askForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = askForm.querySelector("button");
+    button.disabled = true;
+    askStatus.textContent = "Searching documents…";
+    result.hidden = true;
+    try {
+      const response = await fetch("/ask", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({question:document.querySelector("#question").value})
+      });
+      const data = await readResponse(response);
+      const answer = document.querySelector("#answer");
+      answer.replaceChildren();
+      const sourceList = document.querySelector("#sources");
+      sourceList.replaceChildren();
+      const chunks = data.answer.split(/(\[\d+\])/g);
+      chunks.forEach(part => {
+        const match = part.match(/^\[(\d+)\]$/);
+        if (match) {
+          const link = document.createElement("a");
+          link.href = `#source-${match[1]}`;
+          link.className = "citation";
+          link.textContent = part;
+          link.setAttribute("aria-label", `Show source ${match[1]}`);
+          link.addEventListener("click", () => {
+            const details = document.querySelector(`#source-${match[1]}`);
+            if (details) details.open = true;
+          });
+          answer.append(link);
+        } else answer.append(document.createTextNode(part));
+      });
+      data.sources.forEach(source => {
+        const details = document.createElement("details");
+        details.className = "source";
+        details.id = `source-${source.citation}`;
+        const summary = document.createElement("summary");
+        summary.textContent = `[${source.citation}] ${source.filename}` +
+          (source.page ? ` · page ${source.page}` : "");
+        const text = document.createElement("p");
+        text.textContent = source.text;
+        details.append(summary, text);
+        sourceList.append(details);
+      });
+      result.hidden = false;
+      askStatus.textContent = "";
+    } catch (error) {
+      askStatus.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+**/.git
+**/.venv
+**/.venv-old
+**/__pycache__
+**/.pytest_cache
+.env
+frontend/node_modules/
+frontend/dist/
+data/
+*.pdf
+sample.txt
+skills.txt

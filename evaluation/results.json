@@ -1,0 +1,72 @@
+{
+  "source_documents": [
+    {
+      "filename": "mars_facts.txt",
+      "url": "https://science.nasa.gov/mars/facts/"
+    },
+    {
+      "filename": "earth_facts.txt",
+      "url": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "filename": "jupiter_facts.txt",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+    }
+  ],
+  "question_count": 30,
+  "answerable_count": 24,
+  "unanswerable_count": 6,
+  "answer_request_delay_seconds": 12.0,
+  "answer_requests_made": 0,
+  "results": [
+    {
+      "strategy": "Vector only",
+      "answerable_questions": 24,
+      "unanswerable_questions": 6,
+      "hit_rate_at_5": 0.9583333333333334,
+      "mrr": 0.8263888888888888,
+      "citation_accuracy": null,
+      "correct_refusal_rate": null,
+      "mean_response_ms": null,
+      "mean_search_ms": 63.03333333344199,
+      "search_questions_measured": 30,
+      "answer_requests_measured": 0,
+      "citation_sentences_measured": 0,
+      "refusal_requests_measured": 0,
+      "generation_pending": "GATEWAY_KEY is not configured in the evaluator environment or .env."
+    },
+    {
+      "strategy": "Hybrid (no reranker)",
+      "answerable_questions": 24,
+      "unanswerable_questions": 6,
+      "hit_rate_at_5": 0.9583333333333334,
+      "mrr": 0.8506944444444445,
+      "citation_accuracy": null,
+      "correct_refusal_rate": null,
+      "mean_response_ms": null,
+      "mean_search_ms": 65.0999999998021,
+      "search_questions_measured": 30,
+      "answer_requests_measured": 0,
+      "citation_sentences_measured": 0,
+      "refusal_requests_measured": 0,
+      "generation_pending": "GATEWAY_KEY is not configured in the evaluator environment or .env."
+    },
+    {
+      "strategy": "Hybrid + cross-encoder reranker",
+      "answerable_questions": 24,
+      "unanswerable_questions": 6,
+      "hit_rate_at_5": 0.9583333333333334,
+      "mrr": 0.8472222222222222,
+      "citation_accuracy": null,
+      "correct_refusal_rate": null,
+      "mean_response_ms": null,
+      "mean_search_ms": 2085.9333333336203,
+      "search_questions_measured": 30,
+      "answer_requests_measured": 0,
+      "citation_sentences_measured": 0,
+      "refusal_requests_measured": 0,
+      "generation_pending": "GATEWAY_KEY is not configured in the evaluator environment or .env."
+    }
+  ],
+  "generation_pending": "GATEWAY_KEY is not configured in the evaluator environment or .env."
+}
