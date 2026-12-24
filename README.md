@@ -1,24 +1,57 @@
+![DocQuery features](01-features.png)
+
 # DocQuery
 
-DocQuery indexes PDF, TXT, and Markdown files and answers questions using
-retrieved passages with inspectable citations. Each question is scoped to the
-uploaded document.
+Ask questions about your PDF, TXT and Markdown files and get answers with citations.
+AI answers come from my [LLM Gateway](https://github.com/varshithan01/LLM-Gateway).
 
-## Setup
+![Contents](05-contents.png)
 
-1. Start a compatible **LLM-Gateway** that accepts `POST /v1/chat`, an
-   `x-api-key` header, and returns a JSON `reply`.
-2. Copy `.env.example` to `.env` and set `GATEWAY_KEY` to the gateway API key.
-   For Docker, the default gateway URL is
-   `http://host.docker.internal:8000`; update `GATEWAY_URL` if needed.
-3. Build and start the app with Docker Compose:
+## Features
+- Hybrid search: vector and BM25 results combined with reciprocal rank fusion
+- Cross-encoder reranking of the top 20 passages down to 5
+- Citations with file name and page, with invalid citation numbers rejected
+- Refusal when the documents do not contain the answer
+- Duplicate detection, upload size limit and a simple web page
 
-   ```powershell
-   docker compose up --build
-   ```
+## How it works
+![Retrieval journey](02-pipeline.png)
 
-4. Open <http://127.0.0.1:8001>.
+```mermaid
+flowchart LR
+  A[Upload] --> B[Chunk] --> C[(ChromaDB + BM25)]
+  Q[Question] --> C --> R[Rerank] --> G[LLM Gateway] --> V[Check citations] --> Z[Answer]
+```
 
-The Docker build installs the pinned frontend dependencies and builds the
-single-file React UI before packaging it with the FastAPI app. Chroma data is
-persisted in a Docker volume.
+![Workspace concept](03-workspace.png)
+
+## Tech stack
+![Tech stack](04-stack.png)
+## Quick start
+1. Start the [LLM Gateway](https://github.com/varshithan01/LLM-Gateway) on port 8000.
+2. Copy `.env.example` to `.env` and set:
+
+        GATEWAY_URL=http://host.docker.internal:8000
+        GATEWAY_KEY=demo-key
+
+3. Run `docker compose up -d --build`
+4. Open http://localhost:8001
+
+`demo-key` is for local use only.
+
+## Evaluation
+Retrieval only, on 24 answerable questions from the 30-case set:
+
+| Strategy | Hit rate@5 | MRR | Mean search |
+|---|---|---|---|
+| Vector only | 0.958 | 0.826 | 63.0 ms |
+| Hybrid | 0.958 | 0.851 | 65.1 ms |
+| Hybrid + reranker | 0.958 | 0.847 | 2085.9 ms |
+
+Reranking did not improve retrieval in this run and was much slower.
+Citation accuracy, correct refusals and answer time are not measured yet.
+
+## Limitations
+- Citation support is checked by word overlap, not by meaning.
+- Text is sent to a cloud provider if the gateway has a cloud API key.
+- Small local models can be too slow and time out.
